@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --mv-bg: 252 252 253;
+    --mv-bg-subtle: 244 246 250;
+    --mv-bg-elevated: 255 255 255;
+    --mv-fg: 17 24 39;
+    --mv-fg-muted: 75 85 99;
+    --mv-fg-subtle: 156 163 175;
+    --mv-border: 226 232 240;
+    --mv-primary: 79 70 229;
+    --mv-primary-fg: 255 255 255;
+    --mv-accent: 236 72 153;
+    --mv-accent-fg: 255 255 255;
+    --mv-success: 16 185 129;
+    --mv-warning: 245 158 11;
+    --mv-danger: 239 68 68;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --mv-bg: 9 11 17;
+      --mv-bg-subtle: 17 22 32;
+      --mv-bg-elevated: 24 30 42;
+      --mv-fg: 245 247 250;
+      --mv-fg-muted: 156 163 175;
+      --mv-fg-subtle: 107 114 128;
+      --mv-border: 39 47 63;
+      --mv-primary: 129 140 248;
+      --mv-primary-fg: 17 24 39;
+      --mv-accent: 244 114 182;
+      --mv-accent-fg: 17 24 39;
+      --mv-success: 52 211 153;
+      --mv-warning: 251 191 36;
+      --mv-danger: 248 113 113;
+    }
+  }
+}

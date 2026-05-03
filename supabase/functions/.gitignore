@@ -1,0 +1,3 @@
+# Deno-specific - keep functions in source control but ignore IDE caches.
+.deno/
+deno.lock
