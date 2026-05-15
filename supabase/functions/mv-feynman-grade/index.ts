@@ -2,13 +2,13 @@ import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 
 import {
   authedUserId,
-  callGemini,
+  callLlm,
   checkRateLimit,
   corsHeaders,
   jsonResponse,
   logUsage,
   safeParseJson,
-} from '../_shared/gemini.ts';
+} from '../_shared/llm.ts';
 
 type Body = {
   term: string;
@@ -56,7 +56,7 @@ ${body.definition ? `Reference definition: ${body.definition}` : ''}
 Learner explanation: """${body.explanation}"""
 Return JSON { "score": 0-5, "feedback": "1-2 sentences for the learner", "missingPoints": ["..."] }`;
 
-    const raw = await callGemini({
+    const raw = await callLlm({
       systemPrompt: SYSTEM,
       userPrompt: prompt,
       temperature: 0.4,

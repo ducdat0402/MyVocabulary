@@ -1,18 +1,16 @@
 /**
- * Design tokens for MV.
+ * Design tokens for MV — **Material You (Material 3)**, light only.
  *
- * Colors are defined as CSS variables in `global.css` and consumed via
- * NativeWind utility classes (`bg-bg`, `text-fg`, ...). Use this file for
- * non-color tokens (spacing, motion, shadow) and as a single source of truth
- * for color names referenced in JS (e.g., StatusBar, Skia charts).
+ * Colors mirror M3 roles (surface, surface-container, primary, on-…).
+ * CSS variables in `global.css` must stay in sync for NativeWind (`bg-bg`, …).
  */
 
 export const radii = {
   xs: 4,
-  sm: 6,
-  md: 10,
-  lg: 14,
-  xl: 20,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 28,
   pill: 999,
 } as const;
 
@@ -37,55 +35,43 @@ export const motion = {
   spring: { damping: 18, mass: 1, stiffness: 220 },
 } as const;
 
+/** M3-style elevation: soft, tinted by primary */
 export const elevation = {
   card: {
-    shadowColor: '#000',
+    shadowColor: '#6750A4',
     shadowOpacity: 0.08,
-    shadowRadius: 12,
+    shadowRadius: 18,
     shadowOffset: { width: 0, height: 4 },
     elevation: 3,
   },
   modal: {
-    shadowColor: '#000',
-    shadowOpacity: 0.16,
+    shadowColor: '#1D192B',
+    shadowOpacity: 0.12,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 8 },
-    elevation: 6,
+    elevation: 8,
   },
 } as const;
 
 /**
- * Hex fallbacks - mirror what global.css declares. Used in places where
- * NativeWind cannot reach (e.g., native StatusBar bg, Skia paint).
+ * Material 3 light palette (baseline-style seed ~ #6750A4).
+ * Single scheme — no dark mode.
  */
 export const palette = {
   light: {
-    bg: '#FCFCFD',
-    bgSubtle: '#F4F6FA',
-    bgElevated: '#FFFFFF',
-    fg: '#111827',
-    fgMuted: '#4B5563',
-    fgSubtle: '#9CA3AF',
-    border: '#E2E8F0',
-    primary: '#4F46E5',
-    accent: '#EC4899',
-    success: '#10B981',
-    warning: '#F59E0B',
-    danger: '#EF4444',
-  },
-  dark: {
-    bg: '#090B11',
-    bgSubtle: '#111620',
-    bgElevated: '#181E2A',
-    fg: '#F5F7FA',
-    fgMuted: '#9CA3AF',
-    fgSubtle: '#6B7280',
-    border: '#272F3F',
-    primary: '#818CF8',
-    accent: '#F472B6',
-    success: '#34D399',
-    warning: '#FBBF24',
-    danger: '#F87171',
+    bg: '#FEF7FF',
+    bgSubtle: '#F3EDF7',
+    bgElevated: '#FFFBFE',
+    fg: '#1D1B20',
+    fgMuted: '#49454F',
+    fgSubtle: '#79747E',
+    border: '#CAC4D0',
+    primary: '#6750A4',
+    primarySoft: '#EADDFF',
+    accent: '#7D5260',
+    success: '#146C2E',
+    warning: '#7C5800',
+    danger: '#B3261E',
   },
 } as const;
 

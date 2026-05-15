@@ -108,7 +108,8 @@ export const reviewLogSpec: SyncTableSpec<ReviewLog> = {
     id: row.id,
     word_id: row.wordId,
     user_id: userId,
-    quality: row.quality,
+    // Postgres `mv_review_logs.quality_0_5` ↔ local `review_logs.quality`
+    quality_0_5: row.quality,
     ease: row.ease,
     interval_days: row.intervalDays,
     repetitions: row.repetitions,
@@ -120,7 +121,11 @@ export const reviewLogSpec: SyncTableSpec<ReviewLog> = {
     id: String(r.id),
     wordId: String(r.word_id),
     userId: (r.user_id as string | null) ?? null,
-    quality: Number(r.quality),
+    quality: Number(
+      (r as { quality_0_5?: number | null; quality?: number | null }).quality_0_5 ??
+        (r as { quality?: number | null }).quality ??
+        3,
+    ),
     ease: Number(r.ease),
     intervalDays: Number(r.interval_days),
     repetitions: Number(r.repetitions),

@@ -17,12 +17,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
     return (
       <View className="flex-1 items-center justify-center gap-3 bg-bg p-6">
         <Text variant="h3" tone="danger">
-          Sign-in failed
+          Đăng nhập thất bại
         </Text>
         <Text tone="muted" className="text-center">
-          {error ?? 'Could not contact MV cloud.'}
+          {error ?? 'Không thể kết nối cloud của MV.'}
         </Text>
-        <Button title="Retry" onPress={() => initialize()} />
+        <Button title="Thử lại" onPress={() => initialize()} />
       </View>
     );
   }

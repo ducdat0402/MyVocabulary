@@ -9,11 +9,12 @@ type CardProps = ViewProps & {
 };
 
 const variants = {
-  elevated: 'bg-bg-elevated border border-border/40 shadow-sm',
+  elevated:
+    'bg-bg-elevated border border-primary/15 shadow-sm shadow-primary/8',
   outline: 'bg-transparent border border-border',
-  subtle: 'bg-bg-subtle',
+  subtle: 'bg-bg-subtle/90 border border-transparent',
 } as const;
 
 export function Card({ className, variant = 'elevated', ...rest }: CardProps) {
-  return <View {...rest} className={`rounded-lg p-4 ${variants[variant]} ${className ?? ''}`} />;
+  return <View {...rest} className={`rounded-xl p-4 ${variants[variant]} ${className ?? ''}`} />;
 }

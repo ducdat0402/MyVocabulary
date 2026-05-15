@@ -4,7 +4,10 @@ import { Image } from 'expo-image';
 import { cssInterop } from 'nativewind';
 
 import type { Question } from '@/domain/quiz/types';
-import { Text, Input, Button, PronounceButton } from './index';
+import { Text } from './Text';
+import { Input } from './Input';
+import { Button } from './Button';
+import { PronounceButton } from './PronounceButton';
 
 cssInterop(View, { className: 'style' });
 cssInterop(Image, { className: 'style' });
@@ -18,23 +21,23 @@ type Props = {
 };
 
 const MODE_TITLES: Record<Question['mode'], string> = {
-  type_from_definition: 'Type the word',
-  type_from_audio: 'Listen and type',
-  type_from_image: 'Type what you see',
-  cloze_personal: 'Fill the blank (your sentence)',
-  cloze_context: 'Fill the blank',
-  feynman: 'Explain it like Feynman',
-  speak: 'Say it out loud',
+  type_from_definition: 'Gõ từ đúng',
+  type_from_audio: 'Nghe và gõ',
+  type_from_image: 'Nhìn hình và gõ',
+  cloze_personal: 'Điền chỗ trống (câu của bạn)',
+  cloze_context: 'Điền chỗ trống',
+  feynman: 'Giải thích theo kiểu Feynman',
+  speak: 'Nói to từ đó',
 };
 
 const MODE_HINT: Record<Question['mode'], string> = {
-  type_from_definition: 'Active Recall - retrieve from memory.',
-  type_from_audio: 'Production + auditory recall.',
-  type_from_image: 'Dual Coding reverse.',
-  cloze_personal: 'Elaborative recall - your own sentence.',
-  cloze_context: 'Contextual learning.',
-  feynman: 'Teach it in plain English.',
-  speak: 'Production effect.',
+  type_from_definition: 'Gợi nhớ chủ động - kéo đáp án từ trí nhớ.',
+  type_from_audio: 'Sản sinh + ghi nhớ qua âm thanh.',
+  type_from_image: 'Dual Coding theo chiều ngược.',
+  cloze_personal: 'Gợi nhớ mở rộng - câu do chính bạn viết.',
+  cloze_context: 'Học theo ngữ cảnh.',
+  feynman: 'Dạy lại bằng tiếng Anh đơn giản.',
+  speak: 'Hiệu ứng tự phát âm.',
 };
 
 export function QuizPrompt({ question, value, onChange, onSubmit, disabled }: Props) {
@@ -71,7 +74,7 @@ export function QuizPrompt({ question, value, onChange, onSubmit, disabled }: Pr
       {question.mode === 'type_from_audio' ? (
         <View className="flex-row items-center gap-3">
           <PronounceButton text={question.speakText} />
-          <Text tone="muted">Tap to play. Type what you hear.</Text>
+          <Text tone="muted">Chạm để phát âm. Hãy gõ từ bạn nghe được.</Text>
         </View>
       ) : null}
 
@@ -102,7 +105,7 @@ export function QuizPrompt({ question, value, onChange, onSubmit, disabled }: Pr
         <View>
           <Text variant="bodyLg">{question.prompt}</Text>
           <Text variant="bodySm" tone="muted" className="mt-1">
-            Use simple English a beginner could understand.
+            Dùng tiếng Anh đơn giản để người mới học cũng hiểu được.
           </Text>
         </View>
       ) : null}
@@ -111,7 +114,7 @@ export function QuizPrompt({ question, value, onChange, onSubmit, disabled }: Pr
         <View className="flex-row items-center gap-3">
           <PronounceButton text={question.speakText} />
           <Text tone="muted">
-            Hear the cue, then type or say the word back. Speech recognition arrives in Phase 6.
+            Nghe từ gợi ý rồi gõ lại hoặc nói lại từ đó.
           </Text>
         </View>
       ) : null}
@@ -124,17 +127,17 @@ export function QuizPrompt({ question, value, onChange, onSubmit, disabled }: Pr
         autoCorrect={false}
         placeholder={
           question.mode === 'feynman'
-            ? 'Write your explanation here...'
+            ? 'Viết phần giải thích của bạn...'
             : question.mode === 'cloze_personal' || question.mode === 'cloze_context'
-              ? 'Just the missing word'
-              : 'Type your answer'
+              ? 'Chỉ điền từ còn thiếu'
+              : 'Nhập câu trả lời'
         }
         multiline={question.mode === 'feynman'}
         editable={!disabled}
         onSubmitEditing={question.mode === 'feynman' ? undefined : onSubmit}
         returnKeyType={question.mode === 'feynman' ? 'default' : 'go'}
       />
-      <Button title="Submit" onPress={onSubmit} disabled={disabled || value.trim().length === 0} fullWidth size="lg" />
+      <Button title="Nộp đáp án" onPress={onSubmit} disabled={disabled || value.trim().length === 0} fullWidth size="lg" />
     </View>
   );
 }

@@ -9,7 +9,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import { useTheme } from '@/ui/theme/useTheme';
 import { DatabaseGate } from '@/data/db/DatabaseGate';
 import { AuthGate } from '@/state/AuthGate';
 import { OnboardingGate } from '@/state/OnboardingGate';
@@ -28,8 +27,6 @@ const queryClient = new QueryClient({
 });
 
 export default function RootLayout() {
-  const { isDark } = useTheme();
-
   useEffect(() => {
     SplashScreen.hideAsync().catch(() => {});
   }, []);
@@ -38,7 +35,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
-          <StatusBar style={isDark ? 'light' : 'dark'} />
+          <StatusBar style="dark" />
           <DatabaseGate>
             <AuthGate>
               <OnboardingGate>

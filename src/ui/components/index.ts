@@ -16,3 +16,4 @@ export { EncodingMeter } from './EncodingMeter';
 export { QuizPrompt } from './QuizPrompt';
 export { RetentionChart } from './RetentionChart';
 export { StreakWidget } from './StreakWidget';
+export { Mascot } from './Mascot';

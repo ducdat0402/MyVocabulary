@@ -1,16 +1,19 @@
 /**
- * Shared Gemini client + cache + usage logger for MV edge functions.
+ * Shared LLM client for MV Edge Functions: **Anthropic (Claude)** or **Google Gemini**.
  *
- * Why edge-side: we never want the Gemini API key in the mobile bundle.
- * The function uses the service role to read/write `mv_ai_cache` and
- * `mv_ai_usage`, while the client authenticates with its user JWT (RLS
- * enforced via auth.uid() in `mv_ai_usage`).
+ * Priority: if `ANTHROPIC_API_KEY` is set → Claude Messages API; else if `GEMINI_API_KEY` → Gemini.
+ * Keys live only in Supabase Edge Function secrets, never in the mobile bundle.
  */
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 
-const MODEL = Deno.env.get('GEMINI_MODEL') ?? 'gemini-1.5-flash-latest';
+const GEMINI_MODEL = Deno.env.get('GEMINI_MODEL') ?? 'gemini-2.0-flash';
 const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY') ?? '';
+
+const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY') ?? '';
+const ANTHROPIC_MODEL = Deno.env.get('ANTHROPIC_MODEL') ?? 'claude-haiku-4-5-20251001';
+const ANTHROPIC_VERSION = '2023-06-01';
+
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
@@ -107,18 +110,16 @@ export async function sha256(input: string): Promise<string> {
     .join('');
 }
 
-export type GeminiResponseSchema = Record<string, unknown>;
+export type LlmResponseSchema = Record<string, unknown>;
 
-export async function callGemini(params: {
+async function callGoogleGemini(params: {
   systemPrompt: string;
   userPrompt: string;
-  responseSchema?: GeminiResponseSchema;
+  responseSchema?: LlmResponseSchema;
   temperature?: number;
 }): Promise<string> {
-  if (!GEMINI_API_KEY) {
-    throw new Error('GEMINI_API_KEY is not configured');
-  }
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+  const url =
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
   const body = {
     contents: [{ role: 'user', parts: [{ text: params.userPrompt }] }],
     systemInstruction: { parts: [{ text: params.systemPrompt }] },
@@ -137,7 +138,7 @@ export async function callGemini(params: {
   });
   if (!res.ok) {
     const text = await res.text();
-    throw new Error(`Gemini ${res.status}: ${text.slice(0, 200)}`);
+    throw new Error(`AI ${res.status}: ${text.slice(0, 200)}`);
   }
   const json = (await res.json()) as {
     candidates?: { content?: { parts?: { text?: string }[] } }[];
@@ -145,11 +146,63 @@ export async function callGemini(params: {
   return json.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
 }
 
+async function callAnthropic(params: {
+  systemPrompt: string;
+  userPrompt: string;
+  responseSchema?: LlmResponseSchema;
+  temperature?: number;
+}): Promise<string> {
+  let userText = params.userPrompt;
+  if (params.responseSchema) {
+    userText +=
+      `\n\nRespond with ONLY one JSON object (no markdown fences, no commentary). It must match this JSON Schema:\n${JSON.stringify(params.responseSchema)}`;
+  }
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': ANTHROPIC_API_KEY,
+      'anthropic-version': ANTHROPIC_VERSION,
+    },
+    body: JSON.stringify({
+      model: ANTHROPIC_MODEL,
+      max_tokens: 2048,
+      temperature: params.temperature ?? 0.7,
+      system: params.systemPrompt,
+      messages: [{ role: 'user', content: [{ type: 'text', text: userText }] }],
+    }),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`AI ${res.status}: ${text.slice(0, 300)}`);
+  }
+  const json = (await res.json()) as { content?: { type: string; text?: string }[] };
+  const block = json.content?.find((c) => c.type === 'text');
+  return block?.text ?? '';
+}
+
+/**
+ * Unified LLM call: Claude if `ANTHROPIC_API_KEY` is set, otherwise Gemini if `GEMINI_API_KEY` is set.
+ */
+export async function callLlm(params: {
+  systemPrompt: string;
+  userPrompt: string;
+  responseSchema?: LlmResponseSchema;
+  temperature?: number;
+}): Promise<string> {
+  if (ANTHROPIC_API_KEY) {
+    return await callAnthropic(params);
+  }
+  if (GEMINI_API_KEY) {
+    return await callGoogleGemini(params);
+  }
+  throw new Error('No LLM API key: set ANTHROPIC_API_KEY and/or GEMINI_API_KEY in Edge Function secrets');
+}
+
 export function safeParseJson<T>(text: string): T | null {
   try {
     return JSON.parse(text) as T;
   } catch {
-    // Strip code fences if Gemini wrapped JSON in markdown.
     const cleaned = text
       .replace(/^```(?:json)?/i, '')
       .replace(/```$/i, '')

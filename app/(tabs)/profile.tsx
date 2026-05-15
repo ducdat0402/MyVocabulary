@@ -9,6 +9,7 @@ import { useSync } from '@/data/sync/useSync';
 import {
   disableReviewReminders,
   getRemindersEnabled,
+  requestPermissions,
   rescheduleReview,
   setRemindersEnabled,
 } from '@/services/notifications/reviewReminders';
@@ -30,11 +31,21 @@ export default function ProfileScreen() {
   }, []);
 
   const onToggleReminders = async (next: boolean) => {
-    setRemindersOn(next);
     if (next) {
+      const granted = await requestPermissions();
+      if (!granted) {
+        Alert.alert(
+          'Không có quyền thông báo',
+          'Bật thông báo trong cài đặt hệ thống để nhận nhắc ôn tập hằng ngày.',
+        );
+        setRemindersOn(false);
+        return;
+      }
+      setRemindersOn(true);
       setRemindersEnabled(true);
       await rescheduleReview();
     } else {
+      setRemindersOn(false);
       await disableReviewReminders();
     }
   };
@@ -49,35 +60,35 @@ export default function ProfileScreen() {
 
   const onSignOut = () =>
     Alert.alert(
-      'Sign out?',
+      'Đăng xuất?',
       isAnonymous
-        ? 'You will lose access to this guest account. Decks on this device remain.'
-        : 'You can sign back in any time.',
+        ? 'Bạn sẽ mất quyền truy cập tài khoản khách này. Dữ liệu trên thiết bị vẫn còn.'
+        : 'Bạn có thể đăng nhập lại bất cứ lúc nào.',
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Sign out', style: 'destructive', onPress: () => signOut() },
+        { text: 'Hủy', style: 'cancel' },
+        { text: 'Đăng xuất', style: 'destructive', onPress: () => signOut() },
       ],
     );
 
   return (
     <Screen scroll>
       <View className="gap-4">
-        <Text variant="h1">Profile</Text>
+        <Text variant="h1">Cá nhân</Text>
 
         <Card>
           <View className="flex-row items-center justify-between">
             <View>
-              <Text variant="h3">{isAnonymous ? 'Guest account' : (user?.email ?? 'Signed in')}</Text>
+              <Text variant="h3">{isAnonymous ? 'Tài khoản khách' : (user?.email ?? 'Đã đăng nhập')}</Text>
               <Text variant="bodySm" tone="muted" className="mt-1">
                 {isAnonymous
-                  ? 'Your data syncs to the cloud anonymously. Link an email to keep it across devices.'
-                  : 'Your data is fully synced.'}
+                  ? 'Dữ liệu của bạn đang đồng bộ ẩn danh lên cloud. Liên kết email để giữ dữ liệu trên nhiều thiết bị.'
+                  : 'Dữ liệu của bạn đã được đồng bộ đầy đủ.'}
               </Text>
             </View>
           </View>
           {isAnonymous && !showLink ? (
             <Button
-              title="Link email to keep your progress"
+              title="Liên kết email để giữ tiến độ"
               variant="primary"
               className="mt-4"
               onPress={() => setShowLink(true)}
@@ -89,14 +100,14 @@ export default function ProfileScreen() {
                 label="Email"
                 value={email}
                 onChangeText={setEmail}
-                placeholder="you@example.com"
+                placeholder="ban@example.com"
                 autoCapitalize="none"
                 autoComplete="email"
                 keyboardType="email-address"
               />
               <View className="flex-row gap-2">
                 <Button
-                  title="Cancel"
+                  title="Hủy"
                   variant="ghost"
                   onPress={() => {
                     setShowLink(false);
@@ -104,7 +115,7 @@ export default function ProfileScreen() {
                   }}
                 />
                 <View className="flex-1">
-                  <Button title="Send link" onPress={onLink} loading={pending} fullWidth />
+                  <Button title="Gửi liên kết" onPress={onLink} loading={pending} fullWidth />
                 </View>
               </View>
             </View>
@@ -114,10 +125,9 @@ export default function ProfileScreen() {
         <Card>
           <View className="flex-row items-center justify-between">
             <View className="flex-1 pr-3">
-              <Text variant="h3">Daily reminder</Text>
+              <Text variant="h3">Nhắc ôn hằng ngày</Text>
               <Text variant="bodySm" tone="muted" className="mt-1">
-                One push at 19:00 only when you have due words. Tied to the forgetting curve, not
-                your guilt.
+                Thông báo lúc 19:00 chỉ khi có từ đến hạn. Dựa trên đường cong quên, không phải để tạo áp lực.
               </Text>
             </View>
             <Switch value={remindersOn} onValueChange={onToggleReminders} />
@@ -127,37 +137,37 @@ export default function ProfileScreen() {
         <Card>
           <View className="flex-row items-center justify-between">
             <View className="flex-1 pr-3">
-              <Text variant="h3">Sync</Text>
+              <Text variant="h3">Đồng bộ</Text>
               <Text variant="bodySm" tone="muted" className="mt-1">
                 {running
-                  ? 'Syncing...'
+                  ? 'Đang đồng bộ...'
                   : last
-                    ? `Last run: pushed ${last.stats.pushed}, pulled ${last.stats.pulled}${
-                        last.stats.errors ? `, ${last.stats.errors} errors` : ''
+                    ? `Lần gần nhất: đẩy ${last.stats.pushed}, kéo ${last.stats.pulled}${
+                        last.stats.errors ? `, ${last.stats.errors} lỗi` : ''
                       }`
-                    : 'Not synced yet this session.'}
+                    : 'Phiên này chưa đồng bộ.'}
               </Text>
             </View>
-            <Button title="Sync now" variant="secondary" loading={running} onPress={trigger} />
+            <Button title="Đồng bộ ngay" variant="secondary" loading={running} onPress={trigger} />
           </View>
         </Card>
 
         <Card>
-          <Text variant="h3">About MV</Text>
+          <Text variant="h3">Về MV</Text>
           <Text variant="bodySm" tone="muted" className="mt-1">
             Version 1.0.0 - Layered Cognitive Learning Engine
           </Text>
           <Button
-            title="Replay onboarding"
+            title="Xem lại hướng dẫn"
             variant="ghost"
             className="mt-3"
             onPress={resetOnboarding}
-            accessibilityLabel="Replay the introduction tour"
+            accessibilityLabel="Xem lại phần giới thiệu ứng dụng"
           />
         </Card>
 
         <Card variant="outline">
-          <Button title="Sign out" variant="ghost" onPress={onSignOut} />
+          <Button title="Đăng xuất" variant="ghost" onPress={onSignOut} />
         </Card>
       </View>
     </Screen>

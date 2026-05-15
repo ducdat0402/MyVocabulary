@@ -1,11 +1,12 @@
-import { useColorScheme } from 'react-native';
-import { palette, type ColorScheme } from './tokens';
+import { palette } from './tokens';
 
+/**
+ * MV uses **Material You (M3) light** only — ignores system dark mode.
+ */
 export function useTheme() {
-  const scheme = (useColorScheme() ?? 'light') as ColorScheme;
   return {
-    scheme,
-    colors: palette[scheme],
-    isDark: scheme === 'dark',
+    scheme: 'light' as const,
+    colors: palette.light,
+    isDark: false,
   };
 }

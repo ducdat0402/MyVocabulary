@@ -51,7 +51,8 @@ export function IconButton({
         if (haptic) Haptics.selectionAsync().catch(() => {});
         onPress?.(e);
       }}
-      className={`h-10 w-10 items-center justify-center rounded-md active:bg-bg-subtle ${
+      style={({ pressed }) => (pressed && !disabled ? { transform: [{ scale: 0.92 }], opacity: 0.9 } : undefined)}
+      className={`h-10 w-10 items-center justify-center rounded-xl active:bg-bg-subtle ${
         disabled ? 'opacity-40' : ''
       } ${className ?? ''}`}
     >

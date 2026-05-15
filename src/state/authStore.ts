@@ -6,6 +6,8 @@ import { createLogger } from '@/utils/logger';
 
 const log = createLogger('auth');
 
+let authSubscription: { unsubscribe: () => void } | null = null;
+
 type AuthStatus = 'idle' | 'initializing' | 'ready' | 'error';
 
 type AuthState = {
@@ -26,7 +28,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   error: null,
 
   initialize: async () => {
-    if (get().status === 'initializing' || get().status === 'ready') return;
+    if (get().status === 'initializing') return;
     set({ status: 'initializing', error: null });
     try {
       const { data: existing } = await supabase.auth.getSession();
@@ -39,13 +41,15 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         session = data.session;
       }
 
-      supabase.auth.onAuthStateChange((_event, next) => {
+      authSubscription?.unsubscribe();
+      const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
         set({
           session: next,
           user: next?.user ?? null,
           isAnonymous: next?.user?.is_anonymous ?? false,
         });
       });
+      authSubscription = listener.subscription;
 
       set({
         status: 'ready',
@@ -63,7 +67,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signOut: async () => {
+    authSubscription?.unsubscribe();
+    authSubscription = null;
     await supabase.auth.signOut();
-    set({ session: null, user: null, isAnonymous: false });
+    set({ session: null, user: null, isAnonymous: false, status: 'idle' });
+    await get().initialize();
   },
 }));

@@ -1,5 +1,5 @@
 /**
- * Curated deck color palette - hex codes that work in both light and dark UI.
+ * Curated deck color palette — hex codes tuned for Material You (M3) light surfaces.
  * Picked to be distinguishable on a small list and emotionally varied (warm,
  * cool, neutral) so users can color-code by mood/topic.
  */

@@ -12,6 +12,7 @@ module.exports = function (api) {
           extensions: ['.sql'],
         },
       ],
+      'react-native-reanimated/plugin',
     ],
   };
 };

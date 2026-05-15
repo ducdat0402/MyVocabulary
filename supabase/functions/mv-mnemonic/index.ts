@@ -2,7 +2,7 @@ import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 
 import {
   authedUserId,
-  callGemini,
+  callLlm,
   checkRateLimit,
   corsHeaders,
   jsonResponse,
@@ -11,7 +11,7 @@ import {
   safeParseJson,
   sha256,
   writeCache,
-} from '../_shared/gemini.ts';
+} from '../_shared/llm.ts';
 
 type Body = {
   term: string;
@@ -61,7 +61,7 @@ Deno.serve(async (req: Request) => {
 ${body.definition ? `Definition: ${body.definition}.` : ''}
 Return JSON { "mnemonic": "...", "reason": "why this mnemonic works in 1 sentence" }.`;
 
-    const raw = await callGemini({
+    const raw = await callLlm({
       systemPrompt: SYSTEM,
       userPrompt: prompt,
       temperature: 0.85,

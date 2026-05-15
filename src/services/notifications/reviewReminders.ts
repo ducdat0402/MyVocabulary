@@ -35,7 +35,7 @@ export async function ensureChannel(): Promise<void> {
     name: 'Daily reviews',
     importance: Notifications.AndroidImportance.DEFAULT,
     vibrationPattern: [0, 200, 100, 200],
-    lightColor: '#4F46E5',
+    lightColor: '#6750A4',
   });
 }
 
@@ -82,8 +82,8 @@ export async function rescheduleReview(options: RemindOptions = {}): Promise<voi
 
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: 'MV is your daily 5 minutes',
-      body: `${due} word${due === 1 ? '' : 's'} ready - your forgetting curve is calling.`,
+      title: 'MV - 5 phút ôn mỗi ngày',
+      body: `${due} từ đã đến hạn - đã đến lúc ôn theo đường cong quên.`,
       data: { tag: TAG },
     },
     trigger: {

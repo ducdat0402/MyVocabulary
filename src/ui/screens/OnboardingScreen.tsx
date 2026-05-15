@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { View, useWindowDimensions, Pressable } from 'react-native';
 import * as Haptics from 'expo-haptics';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
-import { Screen, Text, Button } from '@/ui/components';
+import { Screen, Text, Button, Mascot } from '@/ui/components';
 import { useOnboardingStore } from '@/state/onboardingStore';
 
 type Slide = {
@@ -15,21 +16,21 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     emoji: '🧠',
-    caption: 'Step 1 - Encode',
-    title: 'Words are sticky when your brain has 5 hooks.',
-    body: 'Every new word in MV captures an image, a personal sentence, your own voice, a mnemonic and dictionary context - dual coding, elaborative & production effects in one form.',
+    caption: 'Bước 1 - Mã hóa',
+    title: 'Từ sẽ bám chắc khi não có nhiều điểm neo.',
+    body: 'Mỗi từ mới trong MV gắn với hình ảnh, câu chuyện cá nhân, giọng nói của bạn, mẹo ghi nhớ và ngữ cảnh từ điển - kết hợp đa giác quan trong một lần học.',
   },
   {
     emoji: '🎯',
-    caption: 'Step 2 - Recall',
-    title: 'Active recall, not passive flipping.',
-    body: 'Seven interleaved quiz modes (typing, listening, image, cloze, Feynman, speak) drag the word out of your memory. Feynman explanations are graded by Gemini.',
+    caption: 'Bước 2 - Gợi nhớ',
+    title: 'Gợi nhớ chủ động, không học thụ động.',
+    body: 'Bảy dạng quiz xen kẽ (gõ, nghe, hình ảnh, điền khuyết, Feynman, nói) buộc bạn kéo từ ra khỏi trí nhớ. Phần Feynman được AI chấm điểm.',
   },
   {
     emoji: '⏳',
-    caption: 'Step 3 - Space & Reinforce',
-    title: 'SM-2 spacing + comprehensible input.',
-    body: 'Reviews come back exactly when you would forget. Stuck words appear inside Gemini-generated stories at your level, with retention charts and streaks to keep you honest.',
+    caption: 'Bước 3 - Giãn cách & Củng cố',
+    title: 'SM-2 + đầu vào dễ hiểu.',
+    body: 'Từ sẽ quay lại đúng lúc bạn sắp quên. Các từ khó sẽ xuất hiện trong truyện do AI tạo theo trình độ của bạn, kèm biểu đồ ghi nhớ và streak.',
   },
 ];
 
@@ -61,27 +62,37 @@ export function OnboardingScreen({ onDone }: { onDone: () => void }) {
   return (
     <Screen edges={['top', 'bottom']} padded={false}>
       <View className="flex-1 px-6 pt-6 pb-8 justify-between">
-        <View className="flex-row items-center justify-between">
-          <Text variant="caption" tone="primary">
-            MV
-          </Text>
-          {!isLast ? (
-            <Pressable
-              onPress={handleSkip}
-              accessibilityRole="button"
-              accessibilityLabel="Skip onboarding"
-              hitSlop={12}
-            >
-              <Text tone="muted">Skip</Text>
-            </Pressable>
-          ) : (
-            <View />
-          )}
-        </View>
+        <Animated.View entering={FadeInDown.duration(400)}>
+          <View className="flex-row items-center justify-between">
+            <Text variant="caption" tone="primary">
+              MV
+            </Text>
+            {!isLast ? (
+              <Pressable
+                onPress={handleSkip}
+                accessibilityRole="button"
+                accessibilityLabel="Bỏ qua hướng dẫn"
+                hitSlop={12}
+              >
+                <Text tone="muted">Bỏ qua</Text>
+              </Pressable>
+            ) : (
+              <View />
+            )}
+          </View>
+        </Animated.View>
 
-        <View className="items-center gap-4" style={{ minHeight: width * 0.6 }}>
-          <View className="h-28 w-28 items-center justify-center rounded-full bg-bg-subtle">
-            <Text className="text-6xl">{slide.emoji}</Text>
+        <Animated.View
+          key={index}
+          entering={FadeIn.duration(340)}
+          className="items-center gap-4"
+          style={{ minHeight: width * 0.6 }}
+        >
+          <View className="flex-row items-end justify-center gap-1">
+            <Mascot size={108} bob />
+            <View className="mb-3 rounded-2xl bg-bg-subtle px-3 py-2">
+              <Text className="text-3xl">{slide.emoji}</Text>
+            </View>
           </View>
           <Text variant="caption" tone="muted">
             {slide.caption}
@@ -92,27 +103,25 @@ export function OnboardingScreen({ onDone }: { onDone: () => void }) {
           <Text tone="muted" className="text-center">
             {slide.body}
           </Text>
-        </View>
+        </Animated.View>
 
-        <View className="gap-4">
+        <Animated.View entering={FadeInDown.delay(120).duration(420)} className="gap-4">
           <View className="flex-row items-center justify-center gap-2">
             {SLIDES.map((_, i) => (
               <View
                 key={i}
-                className={`h-2 rounded-full ${
-                  i === index ? 'w-6 bg-primary' : 'w-2 bg-border'
-                }`}
+                className={`h-2 rounded-full ${i === index ? 'w-6 bg-primary' : 'w-2 bg-border'}`}
               />
             ))}
           </View>
           <Button
-            title={isLast ? 'Start learning' : 'Next'}
+            title={isLast ? 'Bắt đầu học' : 'Tiếp theo'}
             size="lg"
             fullWidth
             onPress={handleNext}
-            accessibilityLabel={isLast ? 'Finish onboarding and start using MV' : 'Go to next step'}
+            accessibilityLabel={isLast ? 'Hoàn tất hướng dẫn và bắt đầu dùng MV' : 'Sang bước tiếp theo'}
           />
-        </View>
+        </Animated.View>
       </View>
     </Screen>
   );

@@ -2,13 +2,13 @@ import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 
 import {
   authedUserId,
-  callGemini,
+  callLlm,
   checkRateLimit,
   corsHeaders,
   jsonResponse,
   logUsage,
   safeParseJson,
-} from '../_shared/gemini.ts';
+} from '../_shared/llm.ts';
 
 type Body = {
   /** 3-8 target words to weave into the story. */
@@ -60,7 +60,7 @@ Return JSON {
   "glossary": [{"term":"...", "definition":"..."}]
 }`;
 
-    const raw = await callGemini({
+    const raw = await callLlm({
       systemPrompt: SYSTEM,
       userPrompt: prompt,
       temperature: 0.9,

@@ -31,15 +31,15 @@ export function useLinkIdentity() {
       const { error } = await supabase.auth.updateUser({ email });
       if (error) throw error;
       Alert.alert(
-        'Confirm your email',
-        `We sent a confirmation link to ${email}. Click it to finish linking your MV account.`,
+        'Xác nhận email',
+        `Chúng tôi đã gửi liên kết xác nhận tới ${email}. Hãy bấm vào liên kết để hoàn tất liên kết tài khoản MV.`,
       );
       return true;
     } catch (e) {
       log.error('linkEmail failed', e);
       Alert.alert(
-        'Could not link email',
-        e instanceof Error ? e.message : 'Unknown error. Please try again.',
+        'Không thể liên kết email',
+        e instanceof Error ? e.message : 'Lỗi không xác định. Vui lòng thử lại.',
       );
       return false;
     } finally {

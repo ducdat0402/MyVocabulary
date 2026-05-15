@@ -156,7 +156,7 @@ export function WordEditor(props: WordEditorProps) {
 
   const onSave = async () => {
     if (!form.term.trim()) {
-      setError('A word needs a term');
+      setError('Từ vựng cần có từ khóa');
       return;
     }
     setError(null);
@@ -197,17 +197,17 @@ export function WordEditor(props: WordEditorProps) {
       }
       router.back();
     } catch (e) {
-      Alert.alert('Could not save word', e instanceof Error ? e.message : String(e));
+      Alert.alert('Không thể lưu từ', e instanceof Error ? e.message : String(e));
     }
   };
 
   const onDelete = () => {
     if (!isEdit || !existing.data) return;
     const word = existing.data;
-    Alert.alert('Delete word?', `"${word.term}" will be moved to trash.`, [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert('Xóa từ?', `"${word.term}" sẽ được chuyển vào thùng rác.`, [
+      { text: 'Hủy', style: 'cancel' },
       {
-        text: 'Delete',
+        text: 'Xóa',
         style: 'destructive',
         onPress: async () => {
           await remove.mutateAsync({ id: word.id, deckId: word.deckId });
@@ -230,7 +230,7 @@ export function WordEditor(props: WordEditorProps) {
       setForm((f) => ({ ...f, mnemonic: res.mnemonic }));
       setAiHint(res.reason);
     } catch (e) {
-      Alert.alert('AI mnemonic failed', e instanceof Error ? e.message : String(e));
+      Alert.alert('AI gợi ý thất bại', e instanceof Error ? e.message : String(e));
     } finally {
       setAiBusy(false);
     }
@@ -254,10 +254,10 @@ export function WordEditor(props: WordEditorProps) {
   return (
     <Screen padded={false}>
       <View className="flex-row items-center justify-between px-5 pb-2 pt-4">
-        <IconButton icon="close" label="Cancel" onPress={() => router.back()} />
-        <Text variant="h3">{isEdit ? 'Edit word' : 'New word'}</Text>
+        <IconButton icon="close" label="Hủy" onPress={() => router.back()} />
+        <Text variant="h3">{isEdit ? 'Sửa từ' : 'Từ mới'}</Text>
         {isEdit ? (
-          <IconButton icon="trash-outline" label="Delete word" tone="danger" onPress={onDelete} />
+          <IconButton icon="trash-outline" label="Xóa từ" tone="danger" onPress={onDelete} />
         ) : (
           <View className="w-10" />
         )}
@@ -271,7 +271,7 @@ export function WordEditor(props: WordEditorProps) {
         <View className="flex-row gap-3">
           <View className="flex-1">
             <Input
-              label="Term"
+              label="Từ khóa"
               required
               value={form.term}
               onChangeText={(v) => set('term', v)}
@@ -292,21 +292,21 @@ export function WordEditor(props: WordEditorProps) {
         <View className="flex-row gap-3">
           <View className="flex-1">
             <Input
-              label="IPA"
+              label="Phiên âm IPA"
               value={form.ipa}
               onChangeText={(v) => set('ipa', v)}
               placeholder="ɪˈfemərəl"
               autoCapitalize="none"
               hint={
                 dictionary.isFetching && !pickedDictionary
-                  ? 'Looking up dictionary...'
+                  ? 'Đang tra từ điển...'
                   : undefined
               }
             />
           </View>
           <View className="w-32">
             <Input
-              label="Part of speech"
+              label="Từ loại"
               value={form.partOfSpeech}
               onChangeText={(v) => set('partOfSpeech', v)}
               placeholder="adj."
@@ -316,7 +316,7 @@ export function WordEditor(props: WordEditorProps) {
         </View>
 
         <Input
-          label="Vietnamese meaning"
+          label="Nghĩa tiếng Việt"
           value={form.definitionVi}
           onChangeText={(v) => set('definitionVi', v)}
           placeholder="Tồn tại trong thời gian ngắn"
@@ -324,18 +324,18 @@ export function WordEditor(props: WordEditorProps) {
         />
 
         <Input
-          label="English definition"
+          label="Định nghĩa tiếng Anh"
           value={form.definitionEn}
           onChangeText={(v) => set('definitionEn', v)}
-          placeholder="Lasting for a very short time"
+          placeholder="Kéo dài trong thời gian rất ngắn"
           multiline
-          hint={dictionary.data ? 'Auto-filled from Free Dictionary - edit freely.' : undefined}
+          hint={dictionary.data ? 'Tự điền từ Free Dictionary - bạn có thể sửa tự do.' : undefined}
         />
 
         {form.examples.length > 0 ? (
           <Card variant="outline">
             <Text variant="caption" tone="muted">
-              Example sentences (Contextual Learning)
+              Câu ví dụ (Học theo ngữ cảnh)
             </Text>
             <View className="mt-2 gap-2">
               {form.examples.map((e, i) => (
@@ -350,31 +350,31 @@ export function WordEditor(props: WordEditorProps) {
         <Card variant="subtle" className="gap-3">
           <View>
             <Text variant="caption" tone="muted">
-              Why MV asks
+              Vì sao MV yêu cầu
             </Text>
             <Text variant="h3" className="mt-1">
-              Make it personal
+              Cá nhân hóa ký ức
             </Text>
             <Text tone="muted" className="mt-1">
-              Elaborative + Emotional Anchoring: a sentence from your life sticks 5x better than a
-              textbook one.
+              Liên tưởng sâu + neo cảm xúc: một câu gắn với trải nghiệm của bạn sẽ nhớ tốt hơn nhiều
+              so với câu trong sách.
             </Text>
           </View>
           <Input
-            label="A sentence from YOUR life"
+            label="Một câu từ chính cuộc sống của bạn"
             value={form.userStory}
             onChangeText={(v) => set('userStory', v)}
-            placeholder="The fireworks felt ephemeral - gone before I could film them."
+            placeholder="Ví dụ: Pháo hoa chỉ lóe lên chốc lát rồi tắt mất."
             multiline
-            hint="Use a memory or emotion. Specificity is the secret."
+            hint="Hãy gắn với kỷ niệm hoặc cảm xúc. Càng cụ thể càng dễ nhớ."
           />
           <View className="gap-2">
             <View className="flex-row items-center justify-between">
               <Text variant="bodySm" tone="muted">
-                Mnemonic (Method of Loci)
+                Mnemonic (Mẹo ghi nhớ)
               </Text>
               <Button
-                title={aiBusy ? 'Thinking...' : 'AI suggest'}
+                title={aiBusy ? 'Đang nghĩ...' : 'AI gợi ý'}
                 variant="secondary"
                 size="sm"
                 onPress={onSuggestMnemonic}
@@ -385,7 +385,7 @@ export function WordEditor(props: WordEditorProps) {
             <Input
               value={form.mnemonic}
               onChangeText={(v) => set('mnemonic', v)}
-              placeholder="ephem-eral sounds like 'a femur all' - femur breaks fast = short-lived."
+              placeholder="Ví dụ: ephem-eral nghe như 'ép-hết-mờ' -> mọi thứ mờ đi rất nhanh."
               multiline
               hint={aiHint ?? undefined}
             />
@@ -410,11 +410,10 @@ export function WordEditor(props: WordEditorProps) {
         {allRelationSuggestions.length > 0 ? (
           <Card variant="outline">
             <Text variant="caption" tone="muted">
-              Word family / collocations (Chunking)
+              Họ từ / cụm từ đi kèm (Chunking)
             </Text>
             <Text variant="bodySm" tone="subtle" className="mt-1">
-              Tap to attach. Reviewing related words at once builds neural networks faster than
-              single-word study.
+              Chạm để gắn vào. Ôn nhóm từ liên quan giúp tạo liên kết trí nhớ nhanh hơn học lẻ từng từ.
             </Text>
             <View className="mt-3 flex-row flex-wrap gap-2">
               {allRelationSuggestions.map((c) => (
@@ -432,7 +431,7 @@ export function WordEditor(props: WordEditorProps) {
 
       <View className="absolute bottom-0 left-0 right-0 border-t border-border bg-bg-elevated px-5 py-4">
         <Button
-          title={isEdit ? 'Save changes' : 'Save word'}
+          title={isEdit ? 'Lưu thay đổi' : 'Lưu từ'}
           fullWidth
           size="lg"
           onPress={onSave}

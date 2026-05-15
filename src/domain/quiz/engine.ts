@@ -109,7 +109,7 @@ export function gradeTyping(question: Question, raw: string): GradeOutcome {
 }
 
 /**
- * Stub grade for Feynman mode - the real grading lives in Phase 6 (Gemini).
+ * Stub grade for Feynman mode - the real grading lives in Phase 6 (AI).
  * For now we mark non-empty answers as correct with quality 3 so the SRS still
  * receives data.
  */

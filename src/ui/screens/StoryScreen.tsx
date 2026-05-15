@@ -25,7 +25,7 @@ export function StoryScreen({ deckId }: { deckId: string | null }) {
       const pool =
         due.length >= 3 ? due : await reviewLogRepository.pickStudyPool(deckId ?? undefined, 8);
       if (pool.length === 0) {
-        Alert.alert('Need more words', 'Add a few words first - the story weaves them in.');
+        Alert.alert('Cần thêm từ', 'Hãy thêm vài từ trước - hệ thống sẽ lồng chúng vào truyện.');
         return;
       }
       const words = pool.slice(0, 6).map((w) => w.term);
@@ -33,7 +33,7 @@ export function StoryScreen({ deckId }: { deckId: string | null }) {
       const res = await ai.generateStory({ words, level });
       setStory(res);
     } catch (e) {
-      Alert.alert('Story generation failed', e instanceof Error ? e.message : String(e));
+      Alert.alert('Tạo truyện thất bại', e instanceof Error ? e.message : String(e));
     } finally {
       setLoading(false);
     }
@@ -42,21 +42,21 @@ export function StoryScreen({ deckId }: { deckId: string | null }) {
   return (
     <Screen scroll>
       <View className="flex-row items-center justify-between pb-2">
-        <IconButton icon="close" label="Close" onPress={() => router.back()} />
-        <Text variant="h3">Story Mode</Text>
+        <IconButton icon="close" label="Đóng" onPress={() => router.back()} />
+        <Text variant="h3">Chế độ Truyện</Text>
         <View className="w-10" />
       </View>
 
       <Card variant="subtle">
         <Text variant="caption" tone="muted">
-          Comprehensible Input (Krashen i+1)
+          Đầu vào dễ hiểu (Krashen i+1)
         </Text>
         <Text variant="h3" className="mt-1">
-          Read a tiny story
+          Đọc một truyện ngắn
         </Text>
         <Text tone="muted" className="mt-1">
-          Gemini weaves your due words into a short scene one notch above your level. Reading them
-          in context cements meaning.
+          AI lồng các từ đến hạn vào một đoạn truyện cao hơn trình độ hiện tại một chút. Đọc
+          từ trong ngữ cảnh giúp ghi nhớ bền vững hơn.
         </Text>
         <View className="mt-4 flex-row gap-2">
           {LEVELS.map((l) => (
@@ -70,7 +70,7 @@ export function StoryScreen({ deckId }: { deckId: string | null }) {
           ))}
         </View>
         <Button
-          title={story ? 'Generate another' : 'Generate'}
+          title={story ? 'Tạo truyện khác' : 'Tạo truyện'}
           onPress={onGenerate}
           loading={loading}
           fullWidth
@@ -94,7 +94,7 @@ export function StoryScreen({ deckId }: { deckId: string | null }) {
           {story.glossary?.length ? (
             <Card variant="outline">
               <Text variant="caption" tone="muted">
-                Glossary
+                Chú giải
               </Text>
               <View className="mt-2 gap-2">
                 {story.glossary.map((g) => (
@@ -111,7 +111,7 @@ export function StoryScreen({ deckId }: { deckId: string | null }) {
 
           <Card variant="subtle">
             <Text variant="caption" tone="muted">
-              Words used
+              Từ đã dùng
             </Text>
             <Text className="mt-1">{usedWords.join(', ')}</Text>
           </Card>
@@ -119,8 +119,8 @@ export function StoryScreen({ deckId }: { deckId: string | null }) {
       ) : !loading ? (
         <EmptyState
           icon="book-outline"
-          title="Tap Generate to begin"
-          description="MV will pick the words most due for review and craft a story around them."
+          title="Nhấn Tạo truyện để bắt đầu"
+          description="MV sẽ chọn các từ đến hạn nhất để tạo truyện xoay quanh chúng."
           className="mt-4"
         />
       ) : null}

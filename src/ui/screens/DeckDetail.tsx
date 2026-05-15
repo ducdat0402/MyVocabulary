@@ -31,10 +31,10 @@ export function DeckDetail({ deckId }: DeckDetailProps) {
     router.push({ pathname: '/word/[id]', params: { id: word.id } });
 
   const onDeleteDeck = () => {
-    Alert.alert('Delete deck?', 'All words inside will be moved to trash.', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert('Xóa bộ từ?', 'Tất cả từ bên trong sẽ được chuyển vào thùng rác.', [
+      { text: 'Hủy', style: 'cancel' },
       {
-        text: 'Delete',
+        text: 'Xóa',
         style: 'destructive',
         onPress: async () => {
           await deleteDeck.mutateAsync(deckId);
@@ -57,7 +57,11 @@ export function DeckDetail({ deckId }: DeckDetailProps) {
   if (!deck.data) {
     return (
       <Screen>
-        <EmptyState title="Deck not found" description="It may have been deleted." />
+        <EmptyState
+          title="Không tìm thấy bộ từ"
+          description="Có thể bộ từ đã bị xóa."
+          showMascot={false}
+        />
       </Screen>
     );
   }
@@ -65,14 +69,14 @@ export function DeckDetail({ deckId }: DeckDetailProps) {
   return (
     <Screen padded={false}>
       <View className="flex-row items-center justify-between px-5 pb-2 pt-4">
-        <IconButton icon="chevron-back" label="Back" onPress={() => router.back()} />
+        <IconButton icon="chevron-back" label="Quay lại" onPress={() => router.back()} />
         <View className="flex-row gap-1">
           <IconButton
             icon="create-outline"
-            label="Edit deck"
+            label="Sửa bộ từ"
             onPress={() => router.push({ pathname: '/deck/[id]', params: { id: deckId, edit: '1' } })}
           />
-          <IconButton icon="trash-outline" label="Delete deck" tone="danger" onPress={onDeleteDeck} />
+          <IconButton icon="trash-outline" label="Xóa bộ từ" tone="danger" onPress={onDeleteDeck} />
         </View>
       </View>
 
@@ -92,7 +96,7 @@ export function DeckDetail({ deckId }: DeckDetailProps) {
 
       <View className="px-5 pb-3">
         <Input
-          placeholder="Search words..."
+          placeholder="Tìm từ..."
           value={search}
           onChangeText={setSearch}
           autoCorrect={false}
@@ -108,13 +112,13 @@ export function DeckDetail({ deckId }: DeckDetailProps) {
         <View className="flex-1 justify-center">
           <EmptyState
             icon="document-text-outline"
-            title={search ? 'No matches' : 'No words yet'}
+            title={search ? 'Không có kết quả' : 'Chưa có từ nào'}
             description={
               search
-                ? 'Try a different search.'
-                : 'Add your first word. The encoding flow ensures it sticks.'
+                ? 'Hãy thử từ khóa khác.'
+                : 'Hãy thêm từ đầu tiên. Quy trình mã hóa giúp bạn nhớ lâu hơn.'
             }
-            action={!search ? <Button title="Add word" onPress={onAddWord} /> : undefined}
+            action={!search ? <Button title="Thêm từ" onPress={onAddWord} /> : undefined}
           />
         </View>
       ) : (
@@ -127,7 +131,7 @@ export function DeckDetail({ deckId }: DeckDetailProps) {
       )}
 
       <View className="absolute bottom-6 right-6">
-        <Button title="+ Add word" size="lg" onPress={onAddWord} />
+        <Button title="+ Thêm từ" size="lg" onPress={onAddWord} />
       </View>
     </Screen>
   );

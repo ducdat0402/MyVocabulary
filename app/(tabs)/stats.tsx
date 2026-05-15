@@ -42,14 +42,14 @@ export default function StatsScreen() {
   return (
     <Screen scroll>
       <View className="gap-4">
-        <Text variant="h1">Stats</Text>
+        <Text variant="h1">Thống kê</Text>
 
         {noData ? (
           <EmptyState
             icon="stats-chart-outline"
-            title="No reviews yet"
-            description="Stats unlock once you complete your first quiz."
-            action={<Button title="Start a quiz" onPress={() => router.push('/study/quiz')} />}
+            title="Chưa có dữ liệu ôn tập"
+            description="Thống kê sẽ xuất hiện sau khi bạn hoàn thành bài quiz đầu tiên."
+            action={<Button title="Bắt đầu quiz" onPress={() => router.push('/study/quiz')} />}
           />
         ) : (
           <>
@@ -63,7 +63,7 @@ export default function StatsScreen() {
             <View className="flex-row gap-3">
               <Card className="flex-1">
                 <Text variant="caption" tone="muted">
-                  Today
+                  Hôm nay
                 </Text>
                 <Text variant="display" className="mt-1">
                   {totals.data?.reviewsToday ?? 0}
@@ -71,7 +71,7 @@ export default function StatsScreen() {
               </Card>
               <Card className="flex-1">
                 <Text variant="caption" tone="muted">
-                  All-time
+                  Từ trước đến nay
                 </Text>
                 <Text variant="display" className="mt-1">
                   {totals.data?.totalReviews ?? 0}
@@ -79,7 +79,7 @@ export default function StatsScreen() {
               </Card>
               <Card className="flex-1">
                 <Text variant="caption" tone="muted">
-                  Retention
+                  Ghi nhớ
                 </Text>
                 <Text variant="display" className="mt-1">
                   {Math.round((totals.data?.retentionPct ?? 0) * 100)}%
@@ -88,18 +88,18 @@ export default function StatsScreen() {
             </View>
 
             <Card>
-              <Text variant="h3">Retention curve</Text>
+              <Text variant="h3">Đường cong ghi nhớ</Text>
               <RetentionChart data={buckets.data ?? []} height={180} />
             </Card>
 
             <Card>
-              <Text variant="h3">Weak words radar</Text>
+              <Text variant="h3">Từ yếu cần chú ý</Text>
               <Text variant="bodySm" tone="muted" className="mt-1">
-                Highest failure rates over the last 30 days. Review them with extra eye contact.
+                Những từ có tỉ lệ sai cao nhất trong 30 ngày qua. Hãy ưu tiên ôn lại các từ này.
               </Text>
               {(weak.data?.length ?? 0) === 0 ? (
                 <Text tone="muted" className="mt-3">
-                  No weak words yet. Keep practicing.
+                  Chưa có từ yếu. Tiếp tục luyện tập nhé.
                 </Text>
               ) : (
                 <View className="mt-3 gap-2">

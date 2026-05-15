@@ -39,7 +39,7 @@ export function DeckEditor(props: DeckEditorProps) {
 
   const onSave = async () => {
     if (!name.trim()) {
-      setError('Deck needs a name');
+      setError('Bộ từ cần có tên');
       return;
     }
     setError(null);
@@ -55,46 +55,46 @@ export function DeckEditor(props: DeckEditorProps) {
         router.replace(`/deck/${deck.id}`);
       }
     } catch (e) {
-      Alert.alert('Could not save deck', e instanceof Error ? e.message : String(e));
+      Alert.alert('Không thể lưu bộ từ', e instanceof Error ? e.message : String(e));
     }
   };
 
   return (
     <Screen scroll>
       <View className="flex-row items-center justify-between pb-3">
-        <IconButton icon="close" label="Cancel" onPress={() => router.back()} />
-        <Text variant="h3">{isEdit ? 'Edit deck' : 'New deck'}</Text>
+        <IconButton icon="close" label="Hủy" onPress={() => router.back()} />
+        <Text variant="h3">{isEdit ? 'Sửa bộ từ' : 'Bộ từ mới'}</Text>
         <View className="w-10" />
       </View>
 
       <View className="gap-5">
         <Input
-          label="Name"
+          label="Tên bộ từ"
           required
           autoFocus={!isEdit}
           value={name}
           onChangeText={setName}
-          placeholder="e.g. IELTS Writing - High Frequency"
+          placeholder="Ví dụ: IELTS Writing - Từ hay gặp"
           error={error ?? undefined}
         />
         <Input
-          label="Description"
+          label="Mô tả"
           value={description}
           onChangeText={setDescription}
-          placeholder="What kind of words live here?"
+          placeholder="Bộ này chứa những từ nào?"
           multiline
-          hint="Optional. Use it to remind your future self why this deck exists."
+          hint="Không bắt buộc. Dùng để nhắc bạn mục đích của bộ từ này."
         />
         <View className="gap-2">
           <Text variant="bodySm" tone="muted">
-            Color
+            Màu sắc
           </Text>
           <ColorSwatch value={color} onChange={setColor} />
         </View>
 
         <View className="mt-4">
           <Button
-            title={isEdit ? 'Save changes' : 'Create deck'}
+            title={isEdit ? 'Lưu thay đổi' : 'Tạo bộ từ'}
             onPress={onSave}
             loading={submitting}
             fullWidth

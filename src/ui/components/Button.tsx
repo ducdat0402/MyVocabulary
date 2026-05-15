@@ -81,6 +81,7 @@ export function Button({
         fireHaptic(haptic);
         onPress?.(e);
       }}
+      style={({ pressed }) => (pressed && !isDisabled ? { transform: [{ scale: 0.98 }], opacity: 0.96 } : undefined)}
       className={`flex-row items-center justify-center gap-2 ${v.container} ${s.container} ${
         fullWidth ? 'w-full' : ''
       } ${isDisabled ? 'opacity-50' : ''} ${className ?? ''}`}

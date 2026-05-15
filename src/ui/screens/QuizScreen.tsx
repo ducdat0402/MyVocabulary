@@ -160,14 +160,14 @@ export function QuizScreen({ deckId }: { deckId: string | null }) {
     return (
       <Screen>
         <View className="flex-row items-center justify-between pb-3">
-          <IconButton icon="close" label="Exit quiz" onPress={onExit} />
+          <IconButton icon="close" label="Thoát quiz" onPress={onExit} />
           <View className="w-10" />
         </View>
         <EmptyState
           icon="leaf-outline"
-          title="Nothing to study yet"
-          description="Add some words first - the quiz engine pulls from your decks. Aim for 'rich' encoding to unlock more quiz modes."
-          action={<Button title="Back" onPress={onExit} />}
+          title="Chưa có gì để ôn"
+          description="Hãy thêm vài từ trước - bộ quiz sẽ lấy từ các bộ từ của bạn. Mã hóa càng sâu càng mở nhiều dạng câu hỏi."
+          action={<Button title="Quay lại" onPress={onExit} />}
         />
       </Screen>
     );
@@ -178,19 +178,19 @@ export function QuizScreen({ deckId }: { deckId: string | null }) {
     return (
       <Screen scroll>
         <View className="flex-row items-center justify-between pb-2">
-          <IconButton icon="close" label="Exit quiz" onPress={onExit} />
+          <IconButton icon="close" label="Thoát quiz" onPress={onExit} />
           <View className="w-10" />
         </View>
         <View className="gap-4">
           <Text variant="caption" tone="muted">
-            Session complete
+            Hoàn thành phiên ôn
           </Text>
           <Text variant="display">
             {correct}/{results.length}
           </Text>
           <Text tone="muted">
-            That is a {Math.round((correct / Math.max(1, results.length)) * 100)}% retrieval rate. SRS in
-            Phase 5 will use this to schedule each word.
+            Tỉ lệ gợi nhớ của bạn là {Math.round((correct / Math.max(1, results.length)) * 100)}%.
+            SRS sẽ dùng kết quả này để lên lịch ôn cho từng từ.
           </Text>
           <View className="gap-2">
             {results.map((r, i) => (
@@ -200,16 +200,16 @@ export function QuizScreen({ deckId }: { deckId: string | null }) {
                     {i + 1}. {r.question.answer}
                   </Text>
                   <Text variant="bodySm" tone={r.correct ? 'success' : 'danger'}>
-                    {r.correct ? 'OK' : 'Missed'}
+                    {r.correct ? 'Đúng' : 'Sai'}
                   </Text>
                 </View>
                 <Text variant="bodySm" tone="muted" className="mt-1">
-                  Your answer: {r.answer || '(empty)'}
+                  Trả lời của bạn: {r.answer || '(trống)'}
                 </Text>
               </Card>
             ))}
           </View>
-          <Button title="Done" onPress={onExit} fullWidth size="lg" />
+          <Button title="Xong" onPress={onExit} fullWidth size="lg" />
         </View>
       </Screen>
     );
@@ -218,7 +218,7 @@ export function QuizScreen({ deckId }: { deckId: string | null }) {
   return (
     <Screen padded={false}>
       <View className="flex-row items-center justify-between px-5 pb-2 pt-4">
-        <IconButton icon="close" label="Exit quiz" onPress={onExit} />
+        <IconButton icon="close" label="Thoát quiz" onPress={onExit} />
         <Text variant="bodySm" tone="muted">
           {index + 1} / {session.questions.length}
         </Text>
@@ -249,10 +249,10 @@ export function QuizScreen({ deckId }: { deckId: string | null }) {
           <View className="mt-6 gap-2">
             <Card variant={last.correct ? 'subtle' : 'outline'}>
               <Text variant="h3" tone={last.correct ? 'success' : 'danger'}>
-                {last.correct ? 'Correct' : 'Not quite'}
+                {last.correct ? 'Chính xác' : 'Chưa đúng'}
               </Text>
               <Text className="mt-1">
-                Answer:{' '}
+                Đáp án:{' '}
                 <Text className="font-semibold">{last.question.answer}</Text>
               </Text>
               {last.feedback ? (
@@ -261,7 +261,7 @@ export function QuizScreen({ deckId }: { deckId: string | null }) {
                 </Text>
               ) : null}
             </Card>
-            <Button title="Continue" onPress={onContinue} fullWidth size="lg" />
+            <Button title="Tiếp tục" onPress={onContinue} fullWidth size="lg" />
           </View>
         ) : null}
       </View>

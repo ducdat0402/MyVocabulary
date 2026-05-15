@@ -17,13 +17,29 @@ All three:
 - Read prompts/system instructions from inline source so prompt changes are
   trackable in git diffs.
 
-## Required secrets
+## LLM backend (Claude **or** Gemini)
 
-Set in the Supabase dashboard (`Project settings -> Edge Functions -> Secrets`):
+Shared module `_shared/llm.ts` picks the provider in this order:
+
+1. **`ANTHROPIC_API_KEY`** set → [Anthropic Messages API](https://docs.anthropic.com/en/api/messages) (Claude).
+2. Else **`GEMINI_API_KEY`** set → Google Gemini `generateContent`.
+
+If both are set, **Claude is used** (Anthropic takes priority).
+
+### Secrets (Supabase Dashboard → Edge Functions → Secrets)
+
+**Option A — Claude (Anthropic)** — key from [Claude Console](https://platform.claude.com/) → API keys:
+
+```
+ANTHROPIC_API_KEY=sk-ant-api03-...
+ANTHROPIC_MODEL=claude-haiku-4-5-20251001   # optional; alias `claude-haiku-4-5` or `claude-sonnet-4-20250514`
+```
+
+**Option B — Gemini**
 
 ```
 GEMINI_API_KEY=...
-GEMINI_MODEL=gemini-1.5-flash-latest    # optional override
+GEMINI_MODEL=gemini-2.0-flash    # optional
 ```
 
 `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are injected

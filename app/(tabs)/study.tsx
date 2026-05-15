@@ -19,33 +19,33 @@ export default function StudyScreen() {
     <Screen scroll>
       <View className="gap-4">
         <View>
-          <Text variant="h1">Study</Text>
-          <Text tone="muted">Interleaved Active Recall - 7 modes mix to keep your brain awake.</Text>
+          <Text variant="h1">Ôn tập</Text>
+          <Text tone="muted">Gợi nhớ chủ động xen kẽ - trộn 7 dạng câu hỏi để não luôn hoạt động.</Text>
         </View>
 
         {totalWords === 0 ? (
           <EmptyState
             icon="leaf-outline"
-            title="Add words first"
-            description="The Quiz Engine needs at least a few words. The richer their encoding, the more modes unlock."
-            action={<Button title="Open Decks" onPress={() => router.push('/(tabs)/decks')} />}
+            title="Hãy thêm từ trước"
+            description="Bộ máy Quiz cần vài từ để bắt đầu. Càng mã hóa sâu, càng mở được nhiều chế độ."
+            action={<Button title="Mở Bộ từ" onPress={() => router.push('/(tabs)/decks')} />}
           />
         ) : (
           <>
             <Card>
-              <Text variant="h3">Mixed practice</Text>
+              <Text variant="h3">Ôn tập trộn</Text>
               <Text tone="muted" className="mt-1">
-                Pull from all your decks. Modes interleave: typing, listening, image, cloze, Feynman.
+                Lấy từ tất cả bộ từ. Dạng câu hỏi được xen kẽ: gõ, nghe, hình ảnh, điền khuyết, Feynman.
               </Text>
-              <Button title="Start mixed quiz" className="mt-4" onPress={() => onStart()} />
+              <Button title="Bắt đầu quiz trộn" className="mt-4" onPress={() => onStart()} />
             </Card>
             <Card>
-              <Text variant="h3">Story mode</Text>
+              <Text variant="h3">Chế độ Truyện</Text>
               <Text tone="muted" className="mt-1">
-                Comprehensible Input - read your due words inside an AI-written micro-story.
+                Đầu vào dễ hiểu - đọc các từ đến hạn bên trong truyện ngắn do AI tạo.
               </Text>
               <Button
-                title="Open Story mode"
+                title="Mở Chế độ Truyện"
                 variant="secondary"
                 className="mt-4"
                 onPress={() => router.push('/study/story')}
@@ -53,7 +53,7 @@ export default function StudyScreen() {
             </Card>
             <View className="gap-2">
               <Text variant="caption" tone="muted" className="px-1">
-                Or focus on one deck
+                Hoặc tập trung vào một bộ từ
               </Text>
               {(decks.data ?? []).map((d) => (
                 <Card key={d.id} variant="outline">
@@ -63,11 +63,11 @@ export default function StudyScreen() {
                         {d.name}
                       </Text>
                       <Text variant="bodySm" tone="muted">
-                        {d.wordCount} words
+                        {d.wordCount} từ
                       </Text>
                     </View>
                     <Button
-                      title="Quiz"
+                      title="Làm quiz"
                       variant="secondary"
                       onPress={() => onStart(d.id)}
                       disabled={d.wordCount === 0}
