@@ -17,6 +17,9 @@
       }
     },
     "production": {
+      "env": {
+        "NPM_CONFIG_PRODUCTION": "true"
+      },
       "android": {
         "buildType": "app-bundle"
       }
